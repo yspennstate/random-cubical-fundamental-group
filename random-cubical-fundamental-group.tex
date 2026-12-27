@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{Torsion in the fundamental group of a random cubical complex: the threshold is $1-2^{-1/6}$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Keep the whole graph of the $n$-dimensional cube and include each square independently with a fixed probability $p$. Kahle, Paquette and Rold\'an conjectured that for $p>1-2^{-1/40}$ the fundamental group of this random complex is torsion free with high probability. We disprove the conjecture and locate the transition. Put $p_6=1-2^{-1/6}$. For $0<p\le p_6$ the fundamental group has a free factor $\Z/2$ with high probability, and for $p<p_6$ it has exponentially many such factors. For $p>p_6$ it is a free group with high probability.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+\phantomsection\label{d:1}%
+Let $Q^n=[0,1]^n$. The random complex $Q=Q_2(n,p)$ consists of all vertices and edges of $Q^n$ together with each square face of $Q^n$ independently with probability $p$. Here $p$ is fixed and $n\to\infty$.
+\phantomsection\label{d:2}%
+A property holds \emph{with high probability} if its probability tends to one. A group $A$ is a \emph{free factor} of $\pi_1(Q)$ if $\pi_1(Q)\cong A*H$ for some group $H$, and $A^{*N}$ denotes the free product of $N$ copies of $A$.
+
+This model was studied by Kahle, Paquette and Rold\'an \cite{KPR}. Among other results, $\pi_1(Q)$ is trivial with high probability for $p>1/2$ \cite[Theorem 1.2]{KPR}, it is free with high probability for $p>1-2^{-1/2}$ \cite[Theorem 1.3]{KPR}, and for $0<p<1-2^{-1/40}$ it has a free factor $\Z/2$ with high probability, coming from a cubical projective plane with $40$ edges \cite[Theorem 5.4]{KPR}. Their Conjecture 1.8 states that for $p>1-2^{-1/40}$ the group $\pi_1(Q)$ is torsion free with high probability, and they add that it may even be free there. The published erratum \cite{Err} corrects the spelling of a name and does not concern this conjecture.
+
+\phantomsection\label{d:3}%
+\begin{theorem}\label{thm:main}
+Let $p_6=1-2^{-1/6}$ and $Q\sim Q_2(n,p)$ with $p$ fixed.
+\begin{enumerate}
+\item[(i)] If $0<p<p_6$ there is $c=c(p)>0$ such that with high probability $\pi_1(Q)\cong(\Z/2)^{*N}*H$ for some group $H$ and some $N\ge c\,\bigl(2(1-p)^6\bigr)^n$.
+\item[(ii)] If $p=p_6$ then with high probability $\pi_1(Q)$ has a free factor $\Z/2$.
+\item[(iii)] If $p_6<p\le1$ then with high probability $\pi_1(Q)$ is a free group.
+\end{enumerate}
+\end{theorem}
+
+Since $1-2^{-1/40}\approx0.0172$ and $p_6\approx0.1091$, every fixed $p$ with $1-2^{-1/40}<p\le p_6$ is a counterexample to the conjecture, for example $p=1/20$. In particular $H_1(Q;\Z)$ has a direct summand of order two there. For $p>p_6$ the group $H_1(Q;\Z)$ is free abelian with high probability.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (0,0) -- (14.6,0) node[right] {$p$};
+\foreach \x/\t in {0/{$0$},2.6/{$1-2^{-1/40}$},6.2/{$p_6$},9.8/{$1-2^{-1/2}$},12.8/{$1/2$}}
+  {\draw (\x,0.12) -- (\x,-0.12); \node[below] at (\x,-0.15) {\small\t};}
+\draw[red,line width=2.5pt] (0,0.45) -- (6.2,0.45);
+\node[above] at (3.1,0.5) {\small free factor $\Z/2$};
+\draw[blue,line width=2.5pt] (6.2,0.45) -- (14.2,0.45);
+\node[above] at (10.2,0.5) {\small free group};
+\draw[dashed,thick] (2.6,1.45) -- (14.2,1.45);
+\node[above] at (8.4,1.5) {\small conjectured torsion free};
+\draw[red,thick,|-|] (2.6,-1.05) -- (6.2,-1.05);
+\node[below] at (4.4,-1.15) {\small counterexamples};
+\draw[blue,thick,|-] (9.8,-1.05) -- (14.2,-1.05);
+\node[below] at (12,-1.15) {\small free by \cite[Theorem 1.3]{KPR}};
+\end{tikzpicture}
+\caption{Values of $p$, not to scale. Above the axis: Theorem~\ref{thm:main} in red and blue, and the range of the conjecture, dashed.}
+\end{figure}
+
+The reason for the number six is simple. The projective plane of \cite{KPR} needs all of its $40$ edges to lie in no further squares. One only needs six edges with this property. Six squares through six such edges form a M\"obius band, and the rest of its boundary can be capped off inside a neighbouring cube whose edges are unrestricted. An edge lies in $n-1$ squares, so six given edges lie in few squares with probability about $(1-p)^{6n}$, against about $2^n$ places. Conversely, when $2(1-p)^6<1$ such edges come in groups of at most five, and five edges cannot produce torsion. The separation into heavy and light edges follows \cite{KPR}.
+
+\section{Six squares with fundamental group of order two}\label{sec:2}
+\phantomsection\label{d:4}%
+A face of $Q^n$ is written as a word in $\{0,1,*\}^n$, the stars marking the coordinates that vary. The \emph{directions} of a face are the starred coordinates. For a vertex or face $f$ and a coordinate $a$ outside its directions, $f+e_a$ is obtained by changing coordinate $a$. Two facts are used throughout: two distinct edges lie in at most one common square, and two distinct squares share at most one edge. Two edges of the same direction lie on a common square if and only if they differ in exactly one coordinate, and two edges of different directions do so if and only if they share a vertex.
+
+\phantomsection\label{d:5}%
+Choose an ordered list of five coordinates and fix all other coordinates at values $y\in\{0,1\}^{n-5}$. This is a \emph{placement} of the five-cube. Call its two four-cubes with fifth coordinate $0$ and $1$ the \emph{bottom} and the \emph{top}. In the bottom take the following six edges and six squares, writing only the first four chosen coordinates:
+\[
+\begin{array}{c|cccccc}
+ i&1&2&3&4&5&6\\ \hline
+ \text{edge }e_i&*000&0*00&0*10&1*10&101*&100*\\
+ \text{square }s_i&**00&0**0&**10&1*1*&10**&*00*
+\end{array}
+\]
+Each $s_i$ contains $e_i$ and $e_{i+1}$, with indices modulo six, and no other $e_j$. No other square of $Q^n$ contains two of the six edges.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(0,4.8)}]
+\draw[gray] (0,0) rectangle (2,2);
+\draw[red,very thick,-{Stealth}] (0,0) -- (1.25,0); \draw[red,very thick] (1.25,0) -- (2,0);
+\draw[red,very thick,-{Stealth}] (0,0) -- (0,1.25); \draw[red,very thick] (0,1.25) -- (0,2);
+\node[anchor=north east] at (0,0) {\scriptsize$0000$}; \node[anchor=north west] at (2,0) {\scriptsize$1000$};
+\node[anchor=south east] at (0,2) {\scriptsize$0100$}; \node[anchor=south west] at (2,2) {\scriptsize$1100$};
+\node[below] at (1,-0.05) {\small$e_1$}; \node[left] at (-0.05,1) {\small$e_2$};
+\node at (1,1) {\small$s_1$};
+\node at (1,-0.85) {\small$x_1=x_2$};
+\end{scope}
+\begin{scope}[shift={(4.8,4.8)}]
+\draw[gray] (0,0) rectangle (2,2);
+\draw[red,very thick,-{Stealth}] (0,0) -- (1.25,0); \draw[red,very thick] (1.25,0) -- (2,0);
+\draw[red,very thick,-{Stealth}] (0,2) -- (1.25,2); \draw[red,very thick] (1.25,2) -- (2,2);
+\node[anchor=north east] at (0,0) {\scriptsize$0000$}; \node[anchor=north west] at (2,0) {\scriptsize$0100$};
+\node[anchor=south east] at (0,2) {\scriptsize$0010$}; \node[anchor=south west] at (2,2) {\scriptsize$0110$};
+\node[below] at (1,-0.05) {\small$e_2$}; \node[above] at (1,2.05) {\small$e_3$};
+\node at (1,1) {\small$s_2$};
+\node at (1,-0.85) {\small$x_2=x_3$};
+\end{scope}
+\begin{scope}[shift={(9.6,4.8)}]
+\draw[gray] (0,0) rectangle (2,2);
+\draw[red,very thick,-{Stealth}] (0,0) -- (0,1.25); \draw[red,very thick] (0,1.25) -- (0,2);
+\draw[red,very thick,-{Stealth}] (2,0) -- (2,1.25); \draw[red,very thick] (2,1.25) -- (2,2);
+\node[anchor=north east] at (0,0) {\scriptsize$0010$}; \node[anchor=north west] at (2,0) {\scriptsize$1010$};
+\node[anchor=south east] at (0,2) {\scriptsize$0110$}; \node[anchor=south west] at (2,2) {\scriptsize$1110$};
+\node[left] at (-0.05,1) {\small$e_3$}; \node[right] at (2.05,1) {\small$e_4$};
+\node at (1,1) {\small$s_3$};
+\node at (1,-0.85) {\small$x_3=x_4$};
+\end{scope}
+\begin{scope}[shift={(0,0)}]
+\draw[gray] (0,0) rectangle (2,2);
+\draw[red,very thick,-{Stealth}] (0,0) -- (1.25,0); \draw[red,very thick] (1.25,0) -- (2,0);
+\draw[red,very thick,-{Stealth}] (0,0) -- (0,1.25); \draw[red,very thick] (0,1.25) -- (0,2);
+\node[anchor=north east] at (0,0) {\scriptsize$1010$}; \node[anchor=north west] at (2,0) {\scriptsize$1110$};
+\node[anchor=south east] at (0,2) {\scriptsize$1011$}; \node[anchor=south west] at (2,2) {\scriptsize$1111$};
+\node[below] at (1,-0.05) {\small$e_4$}; \node[left] at (-0.05,1) {\small$e_5$};
+\node at (1,1) {\small$s_4$};
+\node at (1,-0.85) {\small$x_4=x_5$};
+\end{scope}
+\begin{scope}[shift={(4.8,0)}]
+\draw[gray] (0,0) rectangle (2,2);
+\draw[red,very thick,-{Stealth}] (0,0) -- (0,1.25); \draw[red,very thick] (0,1.25) -- (0,2);
+\draw[red,very thick,-{Stealth}] (2,0) -- (2,1.25); \draw[red,very thick] (2,1.25) -- (2,2);
+\node[anchor=north east] at (0,0) {\scriptsize$1000$}; \node[anchor=north west] at (2,0) {\scriptsize$1010$};
+\node[anchor=south east] at (0,2) {\scriptsize$1001$}; \node[anchor=south west] at (2,2) {\scriptsize$1011$};
+\node[left] at (-0.05,1) {\small$e_6$}; \node[right] at (2.05,1) {\small$e_5$};
+\node at (1,1) {\small$s_5$};
+\node at (1,-0.85) {\small$x_5=x_6$};
+\end{scope}
+\begin{scope}[shift={(9.6,0)}]
+\draw[gray] (0,0) rectangle (2,2);
+\draw[red,very thick,-{Stealth}] (0,0) -- (1.25,0); \draw[red,very thick] (1.25,0) -- (2,0);
+\draw[red,very thick,-{Stealth}] (2,0) -- (2,1.25); \draw[red,very thick] (2,1.25) -- (2,2);
+\node[anchor=north east] at (0,0) {\scriptsize$0000$}; \node[anchor=north west] at (2,0) {\scriptsize$1000$};
+\node[anchor=south east] at (0,2) {\scriptsize$0001$}; \node[anchor=south west] at (2,2) {\scriptsize$1001$};
+\node[below] at (1,-0.05) {\small$e_1$}; \node[right] at (2.05,1) {\small$e_6$};
+\node at (1,1) {\small$s_6$};
+\node at (1,-0.85) {\small$x_1x_6=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The six squares. The selected edges are red and point in the increasing coordinate direction. Under each square is the relation it gives when its two grey edges are trivial.}
+\end{figure}
+
+\phantomsection\label{d:6}%
+Let $A=A(\text{placement})$ be the event that (a) $s_1,\dots,s_6$ are present and every other square of $Q^n$ containing some $e_i$ is absent, (b) all $24$ squares of the top are present, and (c) the $26$ squares joining an edge $f\ne e_i$ of the bottom to its copy in the top are present. No condition is placed on other squares. Each $e_i$ lies in $n-1$ squares, and exactly the $s_i$ are counted twice, so $6n-12$ squares contain a selected edge. Hence $A$ prescribes $6+24+26=56$ present and $6n-18$ absent squares, and
+\begin{equation}\label{eq:rho}
+ \rho_n:=\Prob(A)=p^{56}(1-p)^{6n-18}.
+\end{equation}
+
+\phantomsection\label{d:17}%
+\begin{proposition}\label{prop:z2}
+Let $J$ be a set of placements with the same five coordinates and different $y$, such that $A$ holds for each of them. Then $\pi_1(Q)\cong(\Z/2)^{*|J|}*H$ for some group $H$.
+\end{proposition}
+\begin{proof}
+The five-cubes in $J$ are disjoint. In each take a spanning tree of the top and add its sixteen edges in the fifth direction. This spans the five-cube. Extend the union of these trees to a spanning tree $T$ of the graph of $Q^n$. No selected edge lies in $T$, since its ends are already joined inside its own five-cube. In the presentation of $\pi_1(Q)$ with one generator for each edge outside $T$ and one relator for each present square, the following happens in each five-cube of $J$. The top squares make all top edges trivial, because the two-skeleton of a cube is simply connected. The squares in (c) then make each edge $f\ne e_i$ of the bottom trivial, because the other three sides of the square over $f$ are trivial. Orient all edges in the increasing coordinate direction and let $x_i$ be the generator of $e_i$. By (a) the only present squares containing any of $e_1,\dots,e_6$ are $s_1,\dots,s_6$, and their other two edges are bottom edges, now trivial. So the only relators containing $x_1,\dots,x_6$ read
+\[
+ x_1x_2^{-1},\quad x_2x_3^{-1},\quad x_4x_3^{-1},\quad x_4x_5^{-1},\quad x_5x_6^{-1},\quad x_1x_6 .
+\]
+These say $x_1=\dots=x_6$ and $x_1^2=1$, and they involve no other generator. Since (a) holds in every five-cube of $J$, the generators of different five-cubes are distinct and share no relator. The presentation is therefore a free product of $|J|$ copies of $\langle x\mid x^2\rangle$ and a presentation on the remaining generators.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[blue!7] (0,0) rectangle (12,1.8);
+\foreach \x in {0,2,4,6,8,10,12} {\draw[red,very thick] (\x,0) -- (\x,1.8);}
+\foreach \x in {0,2,4,6,8,10} {\draw[red,very thick,-{Stealth}] (\x,0) -- (\x,1.15);}
+\draw[red,very thick,-{Stealth}] (12,1.8) -- (12,0.65);
+\draw[gray,dashed] (0,0) -- (12,0);
+\draw[gray,dashed] (0,1.8) -- (12,1.8);
+\foreach \x/\i in {0/1,2/2,4/3,6/4,8/5,10/6,12/1} {\node[below] at (\x,-0.1) {\small$e_{\i}$};}
+\foreach \x/\i in {1/1,3/2,5/3,7/4,9/5,11/6} {\node at (\x,0.9) {\small$s_{\i}$};}
+\end{tikzpicture}
+\caption{Abstractly, the six squares glued along the selected edges form a M\"obius band: the two ends are the same edge $e_1$, with opposite arrows. The dashed sides are trivial in the fundamental group.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=blue!8] (0,3.8) rectangle (10,5.2);
+\draw[fill=gray!8] (0,0) rectangle (10,1.4);
+\node at (5,4.5) {\small top: all $24$ squares};
+\node at (5,0.7) {\small bottom: $e_1,\dots,e_6$ and $s_1,\dots,s_6$};
+\draw[fill=blue!18] (0.4,1.4) rectangle (1.6,3.8);
+\draw[fill=blue!18] (8.8,1.4) rectangle (9.6,3.8);
+\node[right] at (1.7,2.6) {\small $26$ squares};
+\draw[red,thick,dashed] (5,1.4) -- (5,3.8);
+\draw[red,thick,dashed] (6,1.4) -- (6,3.8);
+\node[right] at (6.1,2.6) {\small none over $e_i$};
+\draw[->] (10.6,1.4) -- (10.6,3.8);
+\node[right] at (10.7,2.6) {\small fifth coordinate};
+\end{tikzpicture}
+\caption{The event $A$ inside a five-cube. The boundary of the M\"obius band is capped off through the squares over the other $26$ bottom edges and through the top.}
+\end{figure}
+
+\section{The configuration occurs}\label{sec:3}
+Fix five coordinates and let $n\ge6$. Consider the $2^{n-6}$ placements whose $y$ has an even number of ones. The sets of squares on which their events depend are disjoint. Indeed, a square used by the placement $y$ either lies in its five-cube, or contains a selected edge and has exactly one further direction $a$. In the second case its coordinates outside the five chosen ones agree with $y$ except at $a$. Suppose a square is used by two placements $y\ne y'$. It cannot lie in one of the two five-cubes, because it would then have no further direction and could not be used by the other. So it is of the second kind for both, and $y,y'$ differ only at $a$, against parity. Hence these $2^{n-6}$ events are independent.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+\phantomsection\label{d:7}%
+Let $N$ be the number of these events that occur and $\mu=\E N$. By \eqref{eq:rho},
+\[
+ \mu=2^{n-6}\rho_n=c_0\,\bigl(2(1-p)^6\bigr)^n,\qquad c_0=\tfrac1{64}\,p^{56}(1-p)^{-18}.
+\]
+For $p<p_6$ we have $\mu\to\infty$. Since $\Var N\le\mu$, Chebyshev's inequality gives $\Prob(N<\mu/2)\le4/\mu\to0$. Apply Proposition~\ref{prop:z2} to the successful placements.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)]
+Now $2(1-p)^6=1$, so $\mu=c_0$ is bounded and one family is not enough.
+\phantomsection\label{d:8}%
+Take $\lfloor n/5\rfloor$ disjoint ordered \emph{blocks} of five coordinates, each with its even family, and let $X$ count the successful placements in all of them. Then $\E X=c_0\lfloor n/5\rfloor\to\infty$ and $\rho_n=64c_0 2^{-n}$.
+
+Let $A,B$ be the events of placements from different blocks. A square required present by $A$ has both directions in the block of $A$. It therefore has no direction in the block of $B$, so it is neither required present by $B$ nor contains a selected edge of $B$. Hence every square prescribed by both events is required absent by both. Such a square contains a selected edge of each. These two edges have different directions, so they determine the square, and there are at most $36$ of them. Consequently $\Prob(A\cap B)\le(1-p)^{-36}\rho_n^2$.
+
+Events from the same block are independent. Each event depends on $6n+38$ squares, and each square is used by at most one placement of a given block. So there are $O(n^3 2^n)$ ordered pairs of dependent events. Therefore
+\[
+ \Var X\le\E X+O\bigl(n^3 2^n\rho_n^2\bigr)=\E X+O\bigl(n^3 2^{-n}\bigr),
+\]
+and $\Prob(X=0)\le\Var X/(\E X)^2\to0$. One successful placement and Proposition~\ref{prop:z2} give the factor $\Z/2$.
+\end{proof}
+
+\section{Squares whose edges are heavy}\label{sec:4}
+From now on $0<p<1$; the case $p=1$ of Theorem~\ref{thm:main}(iii) is clear.
+\phantomsection\label{d:9}%
+Fix an integer $M\ge1$ with $\eta:=4(1-p^4)^M\le1/64$. Call an edge \emph{heavy} if it lies in at least $4M+1$ present squares, and \emph{light} otherwise. The next lemma plays the role of \cite[Lemma 3.4]{KPR}; we include a direct proof.
+
+\begin{lemma}\label{lem:heavy}
+With high probability the boundary of every square $\tau$ of $Q^n$ with four heavy edges is null-homotopic in $Q$, whether or not $\tau$ is present.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{d:10}%
+Let $\tau$ have directions $1,2$, with all other coordinates zero. First reveal the squares containing an edge of $\tau$; this decides whether the four edges are heavy. Suppose they are. Each edge $f$ lies in at least $4M$ present squares other than $\tau$, and these have different second directions, none equal to $1$ or $2$. Choose greedily $M$ such directions $k$ for each of the four edges, all $4M$ different, and call them \emph{reserved} for $f$. Let $m=n-2-4M$ be the number of remaining directions $j$.
+
+For such a $j$ we try to show that each side $f\times j$ of the prism between $\tau$ and $\tau+e_j$ has null-homotopic boundary. If $k$ is reserved for $f$, consider the three-cube with directions those of $f$, $j$ and $k$. Its face $f\times k$ is present, and its faces other than $f\times j$ and $f\times k$ are four: one over $f+e_j$, one over $f+e_k$, and two with directions $j,k$. If these four are present, the boundary of $f\times j$ bounds the other five faces. Each of the four has $\{j,k\}$ as the set of coordinates outside $\{1,2\}$ that are either varying or equal to one. So they have not been revealed, and the quadruples for different reserved $k$, and for different $j$, are disjoint. Say that $j$ \emph{fails} if for one of the four edges $f$ no reserved $k$ gives four present faces. Given the revealed squares, the directions $j$ fail independently of one another, each with probability at most $4(1-p^4)^M=\eta$. The probability that at least $m/2$ of them fail is at most $2^m\eta^{m/2}\le4^{-m}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0) rectangle (7,7);
+\draw (2.3,2.3) rectangle (4.7,4.7);
+\draw (0,0) -- (2.3,2.3); \draw (7,0) -- (4.7,2.3); \draw (7,7) -- (4.7,4.7); \draw (0,7) -- (2.3,4.7);
+\draw[red,very thick] (0,0) -- (7,0);
+\node[below] at (3.5,-0.1) {$f$};
+\node[above] at (3.5,7.1) {$f+e_j$};
+\node[left] at (-0.1,3.5) {direction $j$};
+\node[align=center] at (3.5,1.15) {\small $f\times k$\\\small present already};
+\node[align=center] at (3.5,5.85) {\small over $f+e_j$\\\small new};
+\node[align=center] at (1.15,3.5) {\small $j,k$\\\small new};
+\node[align=center] at (5.85,3.5) {\small $j,k$\\\small new};
+\node[align=center] at (3.5,3.5) {\small over $f+e_k$\\\small new};
+\end{tikzpicture}
+\caption{The three-cube over $f$ with directions $j$ and $k$, flattened. The outer boundary is the boundary of the face $f\times j$. The five regions are the other faces.}
+\end{figure}
+
+Call the directions that do not fail \emph{successful}; for them $\partial\tau$ is homotopic to $\partial(\tau+e_j)$. For each pair $j<h$ of successful directions look at the three-cube on $\tau+e_j$ in direction $h$. If its other five faces (four sides and the top $\tau+e_j+e_h$) are present, then $\partial(\tau+e_j)$ is null-homotopic. For these five faces the set of coordinates outside $\{1,2\}$ that vary or equal one is $\{j,h\}$. So they are disjoint for different pairs and disjoint from all squares examined before. With at least $m/2$ successful directions, all pairs fail with probability at most $(1-p^5)^{\binom{\lfloor m/2\rfloor}{2}}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {0,2.3,4.6} {\draw (0,\y) -- (3,\y) -- (4.2,\y+0.9) -- (1.2,\y+0.9) -- cycle;}
+\draw[red,very thick] (0,0) -- (3,0) -- (4.2,0.9) -- (1.2,0.9) -- cycle;
+\foreach \px/\py in {0/0,3/0,4.2/0.9,1.2/0.9} {\draw[gray] (\px,\py) -- (\px,\py+4.6);}
+\node[right] at (4.8,0.45) {\small $\tau$, the target square};
+\node[right] at (4.8,1.75) {\small sides filled using reserved directions $k$};
+\node[right] at (4.8,2.75) {\small $\tau+e_j$};
+\node[right] at (4.8,4.05) {\small four present sides in direction $h$};
+\node[right] at (4.8,5.05) {\small $\tau+e_j+e_h$, present};
+\end{tikzpicture}
+\caption{The two steps of the proof of Lemma~\ref{lem:heavy}: a disc for $\partial\tau$ is built from two prisms and a lid.}
+\end{figure}
+
+There are $\binom n2 2^{n-2}$ squares $\tau$, and both bounds, $4^{-m}$ and $(1-p^5)^{\binom{\lfloor m/2\rfloor}{2}}$, are $o(2^{-n}n^{-2})$.
+\end{proof}
+
+\phantomsection\label{d:11}%
+Let $Q^+$ be $Q$ together with every square of $Q^n$ all of whose edges are heavy. On the event of Lemma~\ref{lem:heavy}, $\pi_1(Q^+)\cong\pi_1(Q)$. Heavy and light always refer to $Q$.
+
+\section{Few light edges, and removing the heavy ones}\label{sec:5}
+In this section $2(1-p)^6<1$, that is, $p>p_6$.
+
+\begin{lemma}\label{lem:sparse}
+With high probability every subcube of $Q^n$ of dimension at most $12$ contains at most five light edges.
+\end{lemma}
+\begin{proof}
+Take six edges. Each of them lies in at least $n-6$ squares containing none of the other five, and these six families of squares are disjoint. A light edge has at most $4M$ present squares in its family. So the probability that all six are light is at most
+\[
+ \Bigl((4M+1)\,n^{4M}(1-p)^{n-6-4M}\Bigr)^6 .
+\]
+There are $O(n^{12}2^n)$ subcubes of dimension at most $12$, each with a bounded number of choices of six edges. The expected number of bad choices is therefore at most a polynomial in $n$ times $\bigl(2(1-p)^6\bigr)^n$.
+\end{proof}
+
+\begin{lemma}\label{lem:parallel}
+On the event of Lemma~\ref{lem:sparse}, and for $n\ge12$, every subcube $C$ of dimension at most $6$ has a direction $a$ outside it such that all edges of $C+e_a$, and all edges of direction $a$ starting on $C$, are heavy.
+\end{lemma}
+\begin{proof}
+Otherwise take six different directions $a$ outside $C$ and for each a light edge which either lies in $C+e_a$ or joins $C$ to $C+e_a$. The six edges are different, because $a$ is the only coordinate in which such an edge leaves $C$. They all lie in one subcube of dimension at most $12$.
+\end{proof}
+
+\begin{lemma}\label{lem:loops}
+With high probability every closed edge path in $Q^n$ consisting of heavy edges is null-homotopic in $Q^+$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{d:12}%
+Assume the event of Lemma~\ref{lem:sparse}. First let $\gamma$ be a heavy loop inside a subcube $C$ of dimension at most $6$, and take $a$ as in Lemma~\ref{lem:parallel}. For every edge $g$ of $\gamma$ the square $g\times a$ has four heavy edges, so it belongs to $Q^+$. Hence $\gamma$ is freely homotopic in $Q^+$ to $\gamma+e_a$. All squares of $C+e_a$ belong to $Q^+$, so $\gamma+e_a$ is null-homotopic.
+
+Next, apply Lemma~\ref{lem:parallel} to a light edge $f$, viewed as a subcube of dimension one. It gives a path of three heavy edges around a square, with the same ends as $f$. Choose one such path for each light edge. Let $\varphi$ be the map from the graph of $Q^n$ into $Q^+$ which is the identity on vertices and heavy edges and sends each light edge to its path. The image of the boundary of any square is a heavy loop in a subcube of dimension at most $2+4=6$, so it is null-homotopic in $Q^+$. Hence $\varphi$ extends to the two-skeleton of $Q^n$. That two-skeleton is simply connected, so a heavy loop $\gamma$, which equals $\varphi\circ\gamma$, is null-homotopic in $Q^+$. Nothing is claimed about a light edge being homotopic to its path.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blue,very thick] (0,0) -- (0,2.4) -- (2.4,2.4) -- (2.4,0);
+\draw[red,very thick,dashed] (0,0) -- (2.4,0);
+\node[below] at (1.2,-0.1) {\small light edge $f$};
+\node[above] at (1.2,2.5) {\small heavy path};
+\begin{scope}[shift={(6.5,-0.2)}]
+\draw[blue,very thick] (0,0) -- (2.6,0) -- (3.6,0.8) -- (1,0.8) -- cycle;
+\draw[blue,very thick] (0,2.2) -- (2.6,2.2) -- (3.6,3) -- (1,3) -- cycle;
+\foreach \px/\py in {0/0,2.6/0,3.6/0.8,1/0.8} {\draw[gray] (\px,\py) -- (\px,\py+2.2);}
+\node[right] at (3.8,0.4) {\small $\gamma$ in $C$};
+\node[right] at (3.8,2.6) {\small $\gamma+e_a$ in $C+e_a$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the replacement of a light edge. Right: a heavy loop slides across squares with four heavy edges to a parallel cube all of whose squares are in $Q^+$.}
+\end{figure}
+
+\phantomsection\label{d:13}%
+We can now present the group. Assume the events of Lemmas~\ref{lem:heavy} and~\ref{lem:sparse}, which hold together with high probability. By Lemma~\ref{lem:parallel} every light edge has a heavy path between its ends, so the heavy edges form a connected spanning graph. Take a spanning tree of this graph. In the presentation of $\pi_1(Q^+)$ relative to this tree, every heavy generator is trivial. So the generators are the light edges, and the relators are the boundary words of the present squares with the heavy letters deleted; the added squares of $Q^+$ give empty words. Join two light edges if some square of $Q^n$ contains both, and call the components of this graph \emph{clusters}. A cluster with six or more edges would contain six light edges that are connected through at most five such adjacencies. Starting from one edge, each adjacency needs at most one new direction, so they would lie in a subcube of dimension at most $6$, against Lemma~\ref{lem:sparse}. Thus every cluster has at most five edges, and each relator involves a single cluster. Consequently
+\begin{equation}\label{eq:split}
+ \pi_1(Q)\cong\mathop{*}_{E\ \text{cluster}} G(E,R),
+\end{equation}
+where $R$ is the set of present squares and $G(E,R)$ is defined in the next section.
+
+\section{Presentations on at most five edges}\label{sec:6}
+\phantomsection\label{d:14}%
+Orient every edge of $Q^n$ from its end with an even number of ones to its end with an odd number. Then the boundary of a square with edges $f_1,f_2,f_3,f_4$ in cyclic order reads $x_{f_1}x_{f_2}^{-1}x_{f_3}x_{f_4}^{-1}$ or its inverse. For a set $E$ of edges and a square $S$ let $w_S$ be this word with the letters outside $E$ deleted, and put $G(E,R)=\langle x_f\ (f\in E)\mid w_S\ (S\in R)\rangle$.
+
+\begin{proposition}\label{prop:free}
+If $|E|\le5$ then $G(E,R)$ is a free group, for every set $R$ of squares.
+\end{proposition}
+
+Theorem~\ref{thm:main}(iii) follows from \eqref{eq:split} and Proposition~\ref{prop:free}, since a free product of free groups is free. The bound five is sharp: the six edges of Section~\ref{sec:2} give $\Z/2$.
+
+We need two facts about squares.
+
+\begin{lemma}\label{lem:transverse}
+Let $S$ be a square and $f$ an edge not in $S$. At most two edges of $S$ lie on a common square with $f$. If there are two, then the direction of $f$ is not a direction of $S$, one end $v$ of $f$ is a vertex of $S$, and the two edges are those of $S$ at $v$.
+\end{lemma}
+\begin{proof}
+If the direction of $f$ is not one of $S$, then $f$ is parallel to no edge of $S$ and at most one end of $f$ is in $S$; so only the two edges of $S$ at that end qualify. If $f$ has a direction $i$ of $S$, then $f$ has no vertex in $S$, for otherwise it would be an edge of $S$. So only the two edges of $S$ of direction $i$ can qualify. They differ in one coordinate, and $f$ cannot differ in exactly one coordinate from both of them, by parity.
+\end{proof}
+
+\phantomsection\label{d:15}%
+Let $a_1,\dots,a_L$ be distinct edges, $3\le L\le5$, with indices modulo $L$. Suppose that for each $i$ a square $S_i$ contains $a_i$ and $a_{i+1}$ and no other $a_j$. Call the step from $a_i$ to $a_{i+1}$ \emph{parallel} if the two edges have the same direction and a \emph{corner} step if not, and let $P$ be the number of parallel steps.
+
+\begin{lemma}\label{lem:even}
+The number $P$ is even.
+\end{lemma}
+\begin{proof}
+Suppose $P$ is odd. If all steps are parallel, then $P=L$, all $a_i$ have one direction, and their positions in the other coordinates form a closed walk of length $L$ in a cube graph, so $L$ is even. This is impossible. So there is a corner step, hence at least two, since the direction cannot change exactly once around a cycle. Thus $P\le L-2\le3$.
+
+\phantomsection\label{d:19}%
+\emph{The case $P=1$.} Let the parallel step go from $A$ to $B$, with square $S$. The other steps lead from $B=b_0$ to $A=b_r$ through $b_1,\dots,b_{r-1}$, with $r=L-1\le4$, all by corner steps. Let $v_t$ be the common vertex of $b_{t-1}$ and $b_t$. Since $v_t$ and $v_{t+1}$ are ends of $b_t$, the edges $b_t$ for which $v_t\ne v_{t+1}$ form a walk from $v_1\in B$ to $v_r\in A$ of length $\ell\le r-1\le 3$. Its edges are distinct and none lies in $S$. If $v_1,v_r$ are opposite corners of $S$, parity gives $\ell=2$, and every walk of length two between them uses edges of $S$. So $v_1,v_r$ are joined by an edge of $S$, of some direction $c$, and $\ell$ is odd. If $\ell=1$ the walk is that edge of $S$, which is excluded. If $\ell=3$, then $r=4$ and the walk is $b_1,b_2,b_3$. Three distinct edges whose ends differ only in direction $c$ must have directions $g,c,g$ in this order, with $g\ne c$. Then $b_1,b_2,b_3$ are three sides of one square, and that square is the only one containing $b_1,b_2$, so it is the square of this corner step. It contains a third edge of the cycle, which is excluded.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[red!8] (0,-2) rectangle (2.8,0);
+\fill[blue!8] (0,0) rectangle (2.8,2.4);
+\draw[blue,very thick] (0,0) -- (0,2.4) -- (2.8,2.4) -- (2.8,0);
+\draw[red,very thick] (0,-2) -- (0,0);
+\draw[red,very thick] (2.8,-2) -- (2.8,0);
+\draw[dashed] (0,0) -- (2.8,0);
+\draw (0,-2) -- (2.8,-2);
+\node at (1.4,-1) {\small$S$};
+\node[left] at (-0.1,-1) {\small$B$};
+\node[right] at (2.9,-1) {\small$A$};
+\node[left] at (-0.1,1.2) {\small$b_1$};
+\node[above] at (1.4,2.5) {\small$b_2$};
+\node[right] at (2.9,1.2) {\small$b_3$};
+\node[left] at (-0.1,0) {\small$v_1$};
+\node[right] at (2.9,0) {\small$v_4$};
+\end{tikzpicture}
+\caption{The case $P=1$, $\ell=3$: the three edges $b_1,b_2,b_3$ lie on one square.}
+\end{figure}
+
+\phantomsection\label{d:20}%
+\emph{The case $P=3$.} Now $L=5$ and there are two corner steps. So the cycle consists of two runs of parallel steps, with directions $\alpha\ne\beta$, of sizes $1$ and $4$ or $2$ and $3$.
+
+Sizes $1$ and $4$: a single edge $f$ of direction $\beta$ is followed by $g_1,\dots,g_4$ of direction $\alpha$. Both $g_1$ and $g_4$ meet $f$, and they are different, so they meet $f$ at different ends. Then $g_1,f,g_4$ lie on one square, namely the square of the corner step from $f$ to $g_1$. This is excluded.
+
+Sizes $2$ and $3$: the run of direction $\alpha$ consists of $A$ and $A'=A+e_\gamma$, and the run of direction $\beta$ is $B_0,B_1,B_2$, where $B_0$ meets one of $A,A'$, say $A$, at a vertex $v$, and $B_2$ meets $A'$ at a vertex $w$. The two parallel steps from $B_0$ to $B_2$ change two different coordinates $\delta_1,\delta_2$. The position of $B_0$ is given by the coordinates of $v$ other than $\beta$, and that of $B_2$ by those of $w$. The vertices $v,w$ differ at most in the coordinates $\alpha,\gamma$. Hence $\{\delta_1,\delta_2\}=\{\alpha,\gamma\}$. If $\delta_1=\alpha$, the square of the step $B_0\to B_1$ contains $v$ and $v+e_\alpha$, hence contains $A$. If $\delta_1=\gamma$, then $B_1$ passes through $v+e_\gamma\in A'$ and $\delta_2=\alpha$, so the square of the step $B_1\to B_2$ contains $A'$. Both are excluded.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[blue!8] (0,0) rectangle (2.4,2.4);
+\draw (0,0) rectangle (2.4,2.4);
+\draw[blue,very thick] (0,0) -- (0,2.4);
+\draw[red,very thick] (0,0) -- (2.4,0);
+\draw[red,very thick] (0,2.4) -- (2.4,2.4);
+\node[left] at (-0.1,1.2) {\small$f$};
+\node[below] at (1.2,-0.1) {\small$g_1$};
+\node[above] at (1.2,2.5) {\small$g_4$};
+\begin{scope}[shift={(6.5,0)}]
+\fill[blue!8] (0,0) rectangle (2.4,2.4);
+\draw (0,0) rectangle (2.4,2.4);
+\draw[blue,very thick] (0,0) -- (0,2.4);
+\draw[blue,very thick] (2.4,0) -- (2.4,2.4);
+\draw[red,very thick] (0,0) -- (2.4,0);
+\node[left] at (-0.1,1.2) {\small$B_0$};
+\node[right] at (2.5,1.2) {\small$B_1$};
+\node[below] at (1.2,-0.1) {\small$A$};
+\node[left] at (-0.1,0) {\small$v$};
+\end{scope}
+\end{tikzpicture}
+\caption{The case $P=3$: each time the square of one step already contains a third edge of the cycle. Left: runs of sizes $1$ and $4$. Right: sizes $2$ and $3$ with $\delta_1=\alpha$.}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{prop:free}]
+If some $w_S$ is a single letter $x_f^{\pm1}$, remove the generator $x_f$: this gives $G(E,R)\cong G(E\setminus\{f\},R)$. So we may assume that no square of $R$ has exactly one edge in $E$.
+
+\phantomsection\label{d:16}%
+Call $S\in R$ a \emph{pair square} if it contains exactly two edges $f,g$ of $E$, and a \emph{long square} if it contains three or four. A pair square gives $x_f=x_g$ if $f,g$ share a vertex and $x_f=x_g^{-1}$ if they are parallel. Let $\Gamma$ be the graph on $E$ with one link for each pair square. A simple cycle in $\Gamma$ satisfies the hypothesis of Lemma~\ref{lem:even}: its length is at least three because two edges lie on only one square, and a pair square contains no third edge of $E$. So each cycle has an even number of parallel links. Hence there are signs $\sigma_f$ such that all pair relations are solved by $x_f=t_\kappa^{\sigma_f}$, where $\kappa$ runs over the components of $\Gamma$, the \emph{classes}, and $t_\kappa$ are free. So $G(E,R)$ is the free group on the $t_\kappa$ modulo the words of the long squares. If there are none we are done. If one relator contains some $t_\kappa$ exactly once, and there is no other relator, we solve it for $t_\kappa$ and the group is free.
+
+\emph{Some square $S$ has four edges in $E$.} Then $E$ has at most one edge $f$ outside $S$, and every other square has at most two edges of $E$; so $S$ is the only long square. Two edges of $S$ are never linked. By Lemma~\ref{lem:transverse}, $f$ is linked to at most two edges of $S$. So at least two edges of $S$ are classes by themselves, and each occurs exactly once in $w_S$.
+
+\emph{Exactly one long square $S$, with three edges $g_1,g_2,g_3$ in $E$.} If the three are not all in one class, some class contains exactly one of them, and we are done. If they are all in one class, each $g_i$ has a link, necessarily to one of the at most two edges of $E$ outside $S$. So one outside edge $f$ is linked to two of them, say $g_1,g_2$. By Lemma~\ref{lem:transverse} these share a vertex of $S$ and both links join edges with a common vertex. Hence $x_{g_1}=x_f=x_{g_2}$. As $g_1,g_2$ are consecutive sides of $S$, their letters have opposite exponents in $w_S$ and cancel. The relator becomes $x_{g_3}^{\pm1}$, which just removes one free generator.
+
+\emph{At least two long squares, none with four edges.} Let $S,S'$ each have three edges in $E$. Since $|E|\le5$ and two squares share at most one edge, they share exactly one edge $s\in E$, and $E$ consists of $s$, two further edges of $S$ and two of $S'$. A third square has at most one of its edges of $E$ in each of $S,S'$, so it is not long. The edge $s$ has no link, and two sides of the same long square are not linked.
+\phantomsection\label{d:18}%
+Let $i$ and $k$ be the other directions of $S$ and $S'$; then $i\ne k$. Let $v_0,v_1$ be the ends of $s$, and let $L_\nu\subset S$ and $M_\nu\subset S'$ be the other sides at $v_\nu$. A side of $S$ different from $s$ and a side of $S'$ different from $s$ lie on a common square only if they are $L_\nu$ and $M_\nu$ for the same $\nu$. Indeed, the two sides opposite to $s$ are parallel and differ in the two coordinates $i,k$. Neither of them meets a side $L_\nu$ or $M_\nu$ of the other square, and $L_\nu$ does not meet $M_{1-\nu}$. So there are at most two links, $L_0M_0$ and $L_1M_1$.
+
+Now $w_S$ contains $x_s$ once. Solve it for $x_s$ and substitute in $w_{S'}$. The result contains each of the four other letters exactly once. If there is at most one link, one of these four edges is a class by itself and we are done. If there are two links, the two further edges of $S$ are $L_0,L_1$ and those of $S'$ are $M_0,M_1$. Both links are between edges with a common vertex, so $x_{M_\nu}=x_{L_\nu}$. By the choice of orientation $w_S$ and $w_{S'}$ are then the same word, so the second relator disappears. The group is free.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[blue!8] (0,0) -- (0,3) -- (-2.8,3.8) -- (-2.8,0.8) -- cycle;
+\fill[red!8] (0,0) -- (0,3) -- (2.8,3.8) -- (2.8,0.8) -- cycle;
+\draw (0,0) -- (0,3) -- (-2.8,3.8) -- (-2.8,0.8) -- cycle;
+\draw (0,0) -- (0,3) -- (2.8,3.8) -- (2.8,0.8) -- cycle;
+\draw[very thick] (0,0) -- (0,3);
+\node[right] at (0.05,1.9) {\small$s$};
+\node at (-1.5,2.1) {\small$S$};
+\node at (1.6,2.1) {\small$S'$};
+\node[below] at (-2.2,0.35) {\small$L_0$};
+\node[below] at (2.2,0.35) {\small$M_0$};
+\node[above] at (-2.2,3.75) {\small$L_1$};
+\node[above] at (2.2,3.75) {\small$M_1$};
+\node[below] at (0,-0.05) {\small$v_0$};
+\node[above] at (0,3.05) {\small$v_1$};
+\draw[dashed] (-1.4,0.4) .. controls (0,-2.2) .. (1.4,0.4);
+\draw[dashed] (-1.4,3.4) .. controls (0,5.8) .. (1.4,3.4);
+\node at (0,-2.05) {\small link at $v_0$};
+\node at (0,5.65) {\small link at $v_1$};
+\end{tikzpicture}
+\caption{Two long squares with a common edge $s$. Only sides at the same end of $s$ can be linked.}
+\end{figure}
+
+\section{Open problems}\label{sec:7}
+\begin{enumerate}
+\item What happens when $p=p_n$ is close to $p_6$? The copies of the six-square pattern of Section~\ref{sec:2} have four free directions, so their expected number is of order $n^4\bigl(2(1-p)^6\bigr)^n$. This suggests a window at distance of order $(\log n)/n$ above $p_6$. Where is it, and is the number of factors $\Z/2$ asymptotically Poisson there?
+\item Such factors appear for small $p$ \cite[Corollary 5.2]{KPR}. What is the threshold for a free factor $\Z/m$, $m\ge3$, or for any torsion of odd order? More generally, how many light edges does a given finitely presented group need as a free factor?
+\item For $p_6<p\le1-2^{-1/2}$ the group is free with rank not necessarily equal to the number of edges in no square. What are the asymptotics and the fluctuations of the rank?
+\item Couple all $p$ by giving each square a uniform random label. Torsion is not monotone in $p$. Is there with high probability a single time after which $\pi_1$ stays torsion free, and is it the time at which the last six-edge obstruction disappears?
+\item\phantomsection\label{d:21}In the $d$-dimensional cubical complex $Q_d(n,p)$, where is the threshold for torsion in $H_{d-1}(\,\cdot\,;\Z)$ when $d\ge3$?
+\end{enumerate}
+
+\section*{Code and data availability}
+\par\begingroup\raggedright No computer calculation is used in the proofs and no data set is used. The source of this paper is at \url{https://github.com/yspennstate/random-cubical-fundamental-group}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex found the argument. Claude (Anthropic) checked it and wrote the paper. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{KPR} M. Kahle, E. Paquette and \'E. Rold\'an. Topology of random $2$-dimensional cubical complexes. \emph{Forum Math. Sigma} \textbf{9} (2021), e76. \doi{10.1017/fms.2021.64}, \arx{2001.07812}.
+\bibitem{Err} M. Kahle, E. Paquette and \'E. Rold\'an. Topology of random $2$-dimensional cubical complexes -- Erratum. \emph{Forum Math. Sigma} \textbf{10} (2022), e17. \doi{10.1017/fms.2022.9}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$Q^n$, $n$, $p$, $Q=Q_2(n,p)$ & The cube, its dimension, the square probability and the random complex. & \hyperref[sec:1]{\S\ref*{sec:1}} & \mbox{\hyperref[d:1]{p.~\pageref*{d:1}}}\\[3pt]
+w.h.p., free factor, $A^{*N}$ & Probability tending to one; factor of a free product; repeated free product. & \hyperref[sec:1]{\S\ref*{sec:1}} & \mbox{\hyperref[d:2]{p.~\pageref*{d:2}}}\\[3pt]
+$p_6$, $N$ & The threshold $1-2^{-1/6}$ and the number of factors $\Z/2$. & \hyperref[sec:1]{\S\ref*{sec:1}} & \mbox{\hyperref[d:3]{p.~\pageref*{d:3}}}\\[3pt]
+$0,1,*$, $e_a$, directions & Words for faces; change of coordinate $a$; varying coordinates. & \hyperref[sec:2]{\S\ref*{sec:2}} & \mbox{\hyperref[d:4]{p.~\pageref*{d:4}}}\\[3pt]
+placement, $y$, $e_i$, $s_i$ & A five-cube with ordered coordinates, its position, six edges and six squares. & \hyperref[sec:2]{\S\ref*{sec:2}} & \mbox{\hyperref[d:5]{p.~\pageref*{d:5}}}\\[3pt]
+$A$, $\rho_n$ & The local event and its probability. & \hyperref[sec:2]{\S\ref*{sec:2}} & \mbox{\hyperref[d:6]{p.~\pageref*{d:6}}}\\[3pt]
+$J$, $T$, $x_i$, $H$ & Successful placements, spanning tree, generators of the selected edges and the other free factor. & \hyperref[sec:2]{\S\ref*{sec:2}} & \mbox{\hyperref[d:17]{p.~\pageref*{d:17}}}\\[3pt]
+$\mu$, $c_0$ & Mean number of successes in one even family and its constant. & \hyperref[sec:3]{\S\ref*{sec:3}} & \mbox{\hyperref[d:7]{p.~\pageref*{d:7}}}\\[3pt]
+block, $X$ & Five coordinates; successes over all disjoint blocks. & \hyperref[sec:3]{\S\ref*{sec:3}} & \mbox{\hyperref[d:8]{p.~\pageref*{d:8}}}\\[3pt]
+$M$, $\eta$, heavy, light & Degree constant, failure bound and the two kinds of edge. & \hyperref[sec:4]{\S\ref*{sec:4}} & \mbox{\hyperref[d:9]{p.~\pageref*{d:9}}}\\[3pt]
+$\tau$, $k$, $j$, $m$ & Target square, reserved and remaining directions, their number. & \hyperref[sec:4]{\S\ref*{sec:4}} & \mbox{\hyperref[d:10]{p.~\pageref*{d:10}}}\\[3pt]
+$Q^+$ & $Q$ with all squares having four heavy edges. & \hyperref[sec:4]{\S\ref*{sec:4}} & \mbox{\hyperref[d:11]{p.~\pageref*{d:11}}}\\[3pt]
+$\gamma$, $C$, $\varphi$ & Heavy loop, small subcube and the replacement map. & \hyperref[sec:5]{\S\ref*{sec:5}} & \mbox{\hyperref[d:12]{p.~\pageref*{d:12}}}\\[3pt]
+cluster & Component of light edges joined through squares. & \hyperref[sec:5]{\S\ref*{sec:5}} & \mbox{\hyperref[d:13]{p.~\pageref*{d:13}}}\\[3pt]
+$E$, $R$, $x_f$, $w_S$, $G(E,R)$ & Edge set, square set, generators, restricted words and the group. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:14]{p.~\pageref*{d:14}}}\\[3pt]
+$a_i$, $S_i$, $L$, $P$ & Cycle of edges, its squares, length and number of parallel steps. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:15]{p.~\pageref*{d:15}}}\\[3pt]
+pair, long, $\Gamma$, $\sigma_f$, $t_\kappa$ & Kinds of squares, link graph, signs and class generators. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:16]{p.~\pageref*{d:16}}}\\[3pt]
+$s$, $v_\nu$, $L_\nu$, $M_\nu$, $i$, $k$ & Common edge of two long squares, its ends, the adjacent sides and the other directions. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:18]{p.~\pageref*{d:18}}}\\[3pt]
+$\Z$, $\Z/2$, $\pi_1$, $H_1$, $A*H$ & Integers, the group of order two, fundamental group, first homology and free product of groups. & \hyperref[sec:1]{\S\ref*{sec:1}} & \mbox{\hyperref[d:2]{p.~\pageref*{d:2}}}\\[3pt]
+$\Prob$, $\E$, $\Var$, $O(\cdot)$, $o(\cdot)$ & Probability, expectation and variance over the random squares; order bounds as $n\to\infty$ with $p$ fixed. & \hyperref[sec:3]{\S\ref*{sec:3}} & \mbox{\hyperref[d:7]{p.~\pageref*{d:7}}}\\[3pt]
+$c=c(p)$ & The positive constant in the count of free factors. & \hyperref[sec:1]{\S\ref*{sec:1}} & \mbox{\hyperref[d:3]{p.~\pageref*{d:3}}}\\[3pt]
+$a$, $f$, $g$, $h$, $j$, $v$, $y'$ & Letters for a coordinate, a face or edge, an edge, a coordinate, a direction, a vertex and a second position. & \hyperref[sec:2]{\S\ref*{sec:2}} & \mbox{\hyperref[d:4]{p.~\pageref*{d:4}}}\\[3pt]
+$A$, $B$ (two events) & The events for two placements from different blocks. & \hyperref[sec:3]{\S\ref*{sec:3}} & \mbox{\hyperref[d:8]{p.~\pageref*{d:8}}}\\[3pt]
+$A$, $B$, $b_t$, $v_t$, $r$, $\ell$, $c$ & In Lemma~\ref{lem:even} with one parallel step: its two edges, the other edges of the cycle, their common vertices, their number, the length of the vertex walk and a direction. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:19]{p.~\pageref*{d:19}}}\\[3pt]
+$\alpha$, $\beta$, $g_i$, $A'$, $B_i$, $\delta_i$, $w$ & Directions, edges and end vertices of two runs of parallel steps in Lemma~\ref{lem:even}; $g_i$ also lists the edges of a long square in Proposition~\ref{prop:free}. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:20]{p.~\pageref*{d:20}}}\\[3pt]
+$\gamma$ (in Lemma~\ref{lem:even}) & The second coordinate in which the two runs of parallel steps differ, $A'=A+e_\gamma$. & \hyperref[sec:6]{\S\ref*{sec:6}} & \mbox{\hyperref[d:20]{p.~\pageref*{d:20}}}\\[3pt]
+$p_n$, $d$, $Q_d(n,p)$, $H_{d-1}$ & Probability depending on $n$; dimension of the cells, the $d$-dimensional complex and its homology, in the open problems. & \hyperref[sec:7]{\S\ref*{sec:7}} & \mbox{\hyperref[d:21]{p.~\pageref*{d:21}}}\\[3pt]
+\bottomrule
+\end{longtable}
+\end{document}
